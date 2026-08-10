@@ -1,1 +1,57 @@
-/*  your css code here. If applicable */
+body {
+  font-family: Arial, sans-serif;
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+h1, h2 {
+  color: #222;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+#product-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+#product-list button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#product-list button:hover {
+  background-color: #1d4ed8;
+}
+
+#cart-list li {
+  padding: 8px 10px;
+  border-bottom: 1px solid #eee;
+}
+
+#clear-cart-btn {
+  margin-top: 12px;
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#clear-cart-btn:hover {
+  background-color: #b91c1c;
+}

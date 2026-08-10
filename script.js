@@ -1,3 +1,6 @@
+// This is the boilerplate code given for you
+// You can modify this code
+// Product data
 const products = [
   { id: 1, name: "Product 1", price: 10 },
   { id: 2, name: "Product 2", price: 20 },
@@ -6,61 +9,30 @@ const products = [
   { id: 5, name: "Product 5", price: 50 },
 ];
 
-document.addEventListener("DOMContentLoaded", () => {
-  const productList = document.getElementById("product-list");
-  const cartList = document.getElementById("cart-list");
-  const clearCartBtn = document.getElementById("clear-cart-btn");
+// DOM elements
+const productList = document.getElementById("product-list");
 
-  // Retrieve cart from sessionStorage or initialize empty array
-  let cart = JSON.parse(sessionStorage.getItem("cart")) || [];
-
-  // Render products
-  function renderProducts() {
-    productList.innerHTML = "";
-    products.forEach((product) => {
-      const li = document.createElement("li");
-      li.innerHTML = `${product.name} - $${product.price} <button class="add-to-cart-btn" data-id="${product.id}">Add to Cart</button>`;
-      productList.appendChild(li);
-    });
-
-    // Add event listeners to "Add to Cart" buttons
-    const addToCartButtons = document.querySelectorAll(".add-to-cart-btn");
-    addToCartButtons.forEach((button) => {
-      button.addEventListener("click", (e) => {
-        const productId = parseInt(e.target.getAttribute("data-id"));
-        const selectedProduct = products.find((p) => p.id === productId);
-        if (selectedProduct) {
-          cart.push(selectedProduct);
-          updateCart();
-        }
-      });
-    });
-  }
-
-  // Render cart items
-  function renderCart() {
-    cartList.innerHTML = "";
-    cart.forEach((item) => {
-      const li = document.createElement("li");
-      li.textContent = `${item.name} - $${item.price}`;
-      cartList.appendChild(li);
-    });
-  }
-
-  // Update sessionStorage and re-render cart
-  function updateCart() {
-    sessionStorage.setItem("cart", JSON.stringify(cart));
-    renderCart();
-  }
-
-  // Clear cart event
-  clearCartBtn.addEventListener("click", () => {
-    cart = [];
-    sessionStorage.removeItem("cart");
-    renderCart();
+// Render product list
+function renderProducts() {
+  products.forEach((product) => {
+    const li = document.createElement("li");
+    li.innerHTML = `${product.name} - $${product.price} <button class="add-to-cart-btn" data-id="${product.id}">Add to Cart</button>`;
+    productList.appendChild(li);
   });
+}
 
-  // Initial render
-  renderProducts();
-  renderCart();
-});
+// Render cart list
+function renderCart() {}
+
+// Add item to cart
+function addToCart(productId) {}
+
+// Remove item from cart
+function removeFromCart(productId) {}
+
+// Clear cart
+function clearCart() {}
+
+// Initial render
+renderProducts();
+renderCart();
